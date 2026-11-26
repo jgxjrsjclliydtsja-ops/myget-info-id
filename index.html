@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060b18">
+  <title>MyGet Info • ID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="menuToggle" aria-label="Buka menu">☰</button>
+      <div class="brand"><span class="brand-mark">M</span><span>MyGet Info <b>• ID</b></span></div>
+      <div class="top-actions"><span class="network"><i id="networkDot"></i><small id="networkText">Memeriksa</small></span><button class="icon-btn admin-gear hidden" id="adminButton" aria-label="Admin">⚙</button></div>
+    </header>
+
+    <aside class="drawer" id="drawer">
+      <div class="drawer-head"><strong>Menu MyGet</strong><button class="icon-btn" id="closeDrawer">×</button></div>
+      <nav id="drawerNav">
+        <button data-page="home">⌂ <span>Dashboard</span></button>
+        <button data-page="balance">▣ <span>Lihat Saldo</span></button>
+        <button data-page="deposit">＋ <span>Isi Saldo / Deposit</span></button>
+        <button data-page="order">🛒 <span>Order</span></button>
+        <button data-page="history">◷ <span>Riwayat</span></button>
+        <button data-page="referral">♧ <span>Referral</span></button>
+        <button data-page="profile">♙ <span>Profil</span></button>
+        <button data-page="help">✦ <span>Bantuan AI</span></button>
+      </nav>
+      <p class="drawer-note">Menu admin hanya tersedia setelah role admin diverifikasi di backend.</p>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="balance-card">
+          <div class="balance-label">TOTAL SALDO ANDA</div>
+          <div class="balance-amount" id="balanceAmount">Rp 0</div>
+          <div class="balance-actions"><button class="primary" data-page="deposit">▣ &nbsp; Isi Saldo</button><button class="danger" data-page="order">🛒 &nbsp; Order</button></div>
+        </div>
+
+        <section class="promo-card">
+          <span class="pill">PROMO SPESIAL</span>
+          <p class="promo-kicker">ISI SALDO PERTAMA</p>
+          <h1>Rp60.100</h1>
+          <h2>BONUS Rp5.000</h2>
+          <p>Ajak teman • Dapatkan bonus Rp500</p>
+          <small>*Syarat dan ketentuan berlaku. Bonus diberikan setelah transaksi memenuhi syarat.</small>
+        </section>
+
+        <div class="service-grid">
+          <button class="service-tile" data-service="WhatsApp"><span class="service-icon whatsapp">◉</span><b>WhatsApp</b></button>
+          <button class="service-tile" data-service="Telegram"><span class="service-icon telegram">➤</span><b>Telegram</b></button>
+        </div>
+        <h3 class="section-title">MENU UTAMA</h3>
+        <div class="menu-grid">
+          <button class="menu-tile" data-page="deposit"><span>▣</span>Isi Saldo</button>
+          <button class="menu-tile" data-page="order"><span>🛒</span>Order</button>
+          <button class="menu-tile" data-page="history"><span>◷</span>Riwayat</button>
+          <button class="menu-tile" data-page="referral"><span>♧</span>Referral</button>
+          <button class="menu-tile" data-page="profile"><span>♙</span>Profil</button>
+          <button class="menu-tile" data-page="help"><span>✦</span>Bantuan AI</button>
+        </div>
+        <button class="referral-banner" data-page="referral"><span>🎁</span><span><b>PROMO AJAK TEMAN</b><small>Bonus setiap referral berhasil</small></span><strong>Rp500</strong></button>
+      </section>
+
+      <section class="page" id="page-balance"><h2>Saldo Saya</h2><div class="panel"><small>TOTAL SALDO</small><div class="big-number" id="balanceAmount2">Rp 0</div><button class="primary full" data-page="deposit">Isi Saldo</button></div></section>
+
+      <section class="page" id="page-deposit">
+        <h2>Isi Saldo</h2><div class="panel">
+          <label>Metode pembayaran</label><select id="paymentMethod"><option>Bank Mandiri</option><option>QRIS</option></select>
+          <div class="bank-info"><b>Bank Mandiri • 1130023376902</b><span>Atas nama: RINAWAN</span><small>Pastikan nama dan nominal tujuan sesuai sebelum membayar.</small></div>
+          <div class="qris-box" id="qrisBox">
+            <b>QRIS RNSTORE</b>
+            <img src="/assets/qris-rnstore.jpeg" alt="QRIS RNSTORE untuk pembayaran isi saldo">
+            <small>Scan QRIS melalui aplikasi pembayaran yang mendukung QRIS. Pastikan nama merchant RNSTORE sebelum konfirmasi.</small>
+          </div>
+          <label>Pilih nominal</label><div class="amount-grid" id="amountChoices"></div>
+          <label>Upload bukti pembayaran</label><input type="file" id="proofFile" accept="image/*">
+          <button class="primary full" id="submitDeposit">Kirim permintaan deposit</button>
+          <p class="hint">Permintaan akan berstatus menunggu verifikasi. Saldo tidak bertambah sebelum pembayaran diverifikasi.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-order">
+        <h2>Order Nomor</h2><div class="panel">
+          <label>Pilih layanan</label><select id="serviceSelect"><option>WhatsApp</option><option>Telegram</option></select>
+          <label>Pilih negara</label><select id="countrySelect"></select>
+          <div class="order-summary"><span>Harga</span><b id="selectedPrice">Rp4.000</b><span>Stok ditampilkan dari server setelah backend terhubung.</span></div>
+          <button class="danger full" id="buyButton">BELI</button>
+          <button class="outline full" id="checkOtpButton">CEK OTP</button>
+          <p class="hint">Pembelian dan pengambilan OTP memerlukan API penyedia resmi yang dikonfigurasi di backend.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-history"><h2>Riwayat</h2><div class="panel"><p class="hint">Riwayat transaksi pribadi akan tampil setelah login dan backend Supabase dikonfigurasi.</p><div id="historyList" class="empty-state">Belum ada transaksi yang dimuat.</div></div></section>
+      <section class="page" id="page-referral"><h2>Referral</h2><div class="panel"><div class="big-number">Bonus Rp500</div><p>Undang teman menggunakan tautan referral Anda. Bonus diberikan setelah persyaratan referral terpenuhi dan diverifikasi sistem.</p><label>Link referral</label><div class="copy-row"><input id="referralLink" readonly value="Login untuk membuat link referral"><button class="primary" id="copyReferral">Salin</button></div></div></section>
+      <section class="page" id="page-profile"><h2>Profil</h2><div class="panel"><label>Nama</label><input placeholder="Nama pengguna"><label>Nomor HP</label><input placeholder="08xxxxxxxxxx"><label>Email</label><input type="email" placeholder="email@contoh.com"><button class="primary full" id="saveProfile">Simpan profil</button><p class="hint">Perubahan profil akan disimpan setelah autentikasi dan backend diaktifkan.</p></div></section>
+      <section class="page" id="page-help"><h2>Bantuan AI</h2><div class="panel"><p>Asisten AI MyGet Info • ID</p><div class="chat-log" id="chatLog">Halo! Silakan tanyakan cara menggunakan aplikasi ini.</div><div class="copy-row"><input id="chatInput" placeholder="Tulis pertanyaan..."><button class="primary" id="sendChat">Kirim</button></div><p class="hint">AI membutuhkan API key di Netlify Functions. Jangan letakkan API key di browser.</p></div></section>
+      <section class="page" id="page-admin"><h2>Panel Admin</h2><div class="panel"><p>Panel ini hanya boleh dibuka oleh akun dengan role admin yang diverifikasi server.</p><p class="hint">Hubungkan Supabase Auth dan tabel admin_roles sebelum mengaktifkan tindakan admin.</p><button class="outline full" id="adminStatus">Periksa konfigurasi admin</button></div></section>
+    </main>
+
+    <button class="ai-fab" data-page="help" aria-label="Buka bantuan AI">✦<small>AI</small></button>
+    <nav class="bottom-nav">
+      <button class="selected" data-page="home"><span>⌂</span>Home</button>
+      <button data-page="order"><span>🛒</span>Order</button>
+      <button data-page="balance"><span>▣</span>Saldo</button>
+      <button data-page="history"><span>◷</span>Riwayat</button>
+      <button data-page="profile"><span>♙</span>Profil</button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
